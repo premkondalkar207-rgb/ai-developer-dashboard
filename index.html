@@ -7,233 +7,7 @@
 
     <title>My AI Developer Dashboard</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            min-height: 100vh;
-            padding: 25px;
-            background: #0b1120;
-            color: #f8fafc;
-            font-family: Arial, sans-serif;
-        }
-
-        .container {
-            max-width: 1050px;
-            margin: 30px auto;
-        }
-
-        /* Header */
-
-        .header {
-            margin-bottom: 30px;
-        }
-
-        .header h1 {
-            color: #60a5fa;
-            font-size: clamp(25px, 4vw, 36px);
-            margin-bottom: 12px;
-        }
-
-        .header p {
-            color: #94a3b8;
-            line-height: 1.6;
-        }
-
-        /* Cards */
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-bottom: 25px;
-        }
-
-        .card {
-            background: #172338;
-            border: 1px solid #293750;
-            padding: 24px;
-            border-radius: 15px;
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: #3b82f6;
-        }
-
-        .card-icon {
-            font-size: 30px;
-            margin-bottom: 15px;
-        }
-
-        .card h3 {
-            margin-bottom: 12px;
-            font-size: 18px;
-        }
-
-        .card p {
-            color: #94a3b8;
-            line-height: 1.6;
-            font-size: 14px;
-        }
-
-        /* Progress section */
-
-        .progress-card {
-            background: linear-gradient(
-                135deg,
-                #172338,
-                #1e3152
-            );
-            border: 1px solid #334b70;
-            padding: 28px;
-            border-radius: 16px;
-        }
-
-        .progress-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .progress-header h2 {
-            font-size: 21px;
-        }
-
-        .percentage {
-            color: #60a5fa;
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 14px;
-            background: #0b1120;
-            border-radius: 20px;
-            overflow: hidden;
-            margin-bottom: 15px;
-        }
-
-        .progress-fill {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(
-                90deg,
-                #2563eb,
-                #22d3ee
-            );
-            border-radius: 20px;
-            transition: width 0.7s ease;
-        }
-
-        .progress-info {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            color: #94a3b8;
-            font-size: 14px;
-            margin-bottom: 22px;
-        }
-
-        /* Buttons */
-
-        .button-group {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        button {
-            background: #2563eb;
-            color: white;
-            border: none;
-            padding: 13px 20px;
-            border-radius: 9px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        button:hover {
-            background: #1d4ed8;
-            transform: translateY(-2px);
-        }
-
-        button:disabled {
-            background: #166534;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .reset-button {
-            background: #475569;
-        }
-
-        .reset-button:hover {
-            background: #64748b;
-        }
-
-        .status {
-            color: #94a3b8;
-            margin-top: 18px;
-            font-size: 14px;
-        }
-
-        .footer {
-            text-align: center;
-            color: #64748b;
-            margin-top: 30px;
-            font-size: 13px;
-        }
-
-        /* Responsive design */
-
-        @media (max-width: 750px) {
-            body {
-                padding: 16px;
-            }
-
-            .container {
-                margin: 15px auto;
-            }
-
-            .grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 500px) {
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .progress-card {
-                padding: 20px;
-            }
-
-            .progress-header {
-                align-items: flex-start;
-            }
-
-            .button-group button {
-                width: 100%;
-            }
-
-            .percentage {
-                font-size: 24px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -250,31 +24,7 @@
             </p>
         </header>
 
-        <!-- Learning Courses -->
-
-        <section class="grid">
-
-            <article class="card">
-                <div class="card-icon">🌐</div>
-                <h3>Website Development</h3>
-                <p>Learning HTML, CSS and JavaScript.</p>
-            </article>
-
-            <article class="card">
-                <div class="card-icon">📱</div>
-                <h3>App Development</h3>
-                <p>Learning React and mobile applications.</p>
-            </article>
-
-            <article class="card">
-                <div class="card-icon">🤖</div>
-                <h3>AI Agent Development</h3>
-                <p>Learning AI automation and agents.</p>
-            </article>
-
-        </section>
-
-        <!-- Progress Dashboard -->
+        <!-- Overall Progress -->
 
         <section class="progress-card">
 
@@ -289,7 +39,7 @@
             <div
                 class="progress-track"
                 role="progressbar"
-                aria-label="Course completion"
+                aria-label="Overall completion"
                 aria-valuemin="0"
                 aria-valuemax="100"
                 aria-valuenow="0"
@@ -307,24 +57,17 @@
                 </span>
 
                 <span id="remaining">
-                    1 lesson remaining
+                    0 lessons remaining
                 </span>
             </div>
 
             <div class="button-group">
 
                 <button
-                    id="completeButton"
-                    onclick="completeLesson()"
-                >
-                    ✓ Complete Lesson 1
-                </button>
-
-                <button
                     class="reset-button"
-                    onclick="resetProgress()"
+                    id="resetButton"
                 >
-                    ↻ Reset Progress
+                    ↻ Reset All Progress
                 </button>
 
             </div>
@@ -335,140 +78,17 @@
 
         </section>
 
+        <!-- Courses (cards are built by js/app.js) -->
+
+        <section class="grid" id="courseGrid"></section>
+
         <footer class="footer">
             My AI Developer Dashboard | Keep Learning. Keep Building.
         </footer>
 
     </main>
 
-    <script>
-
-        // Course configuration
-
-        const TOTAL_LESSONS = 1;
-
-        // Load saved progress
-
-        let completed = Number(
-            localStorage.getItem("aiDashboardCompleted") || 0
-        );
-
-        // Validate saved progress
-
-        completed = Math.max(
-            0,
-            Math.min(TOTAL_LESSONS, completed)
-        );
-
-        // Update dashboard
-
-        function updateProgress() {
-
-            const percentage = Math.round(
-                (completed / TOTAL_LESSONS) * 100
-            );
-
-            document.getElementById("percentage").innerText =
-                percentage + "%";
-
-            document.getElementById("progress").innerText =
-                completed + " lessons completed";
-
-            const remaining = TOTAL_LESSONS - completed;
-
-            document.getElementById("remaining").innerText =
-                remaining + (remaining === 1
-                    ? " lesson remaining"
-                    : " lessons remaining");
-
-            document.getElementById("progressFill").style.width =
-                percentage + "%";
-
-            document.getElementById("progressBar").setAttribute(
-                "aria-valuenow",
-                percentage
-            );
-
-            const button = document.getElementById("completeButton");
-
-            if (completed >= TOTAL_LESSONS) {
-
-                button.disabled = true;
-                button.innerText = "✓ Lesson 1 Completed";
-
-                document.getElementById("status").innerText =
-                    "🎉 Congratulations! You completed Lesson 1!";
-
-            } else {
-
-                button.disabled = false;
-                button.innerText = "✓ Complete Lesson 1";
-
-                document.getElementById("status").innerText =
-                    "Your learning journey starts here!";
-
-            }
-        }
-
-        // Complete Lesson 1
-
-        function completeLesson() {
-
-            // Prevent duplicate completion
-
-            if (completed >= TOTAL_LESSONS) {
-
-                document.getElementById("status").innerText =
-                    "This lesson has already been completed!";
-
-                return;
-            }
-
-            completed++;
-
-            // Save progress
-
-            localStorage.setItem(
-                "aiDashboardCompleted",
-                completed
-            );
-
-            // Refresh dashboard
-
-            updateProgress();
-
-        }
-
-        // Reset progress
-
-        function resetProgress() {
-
-            const confirmReset = confirm(
-                "Are you sure you want to reset your progress?"
-            );
-
-            if (!confirmReset) {
-                return;
-            }
-
-            completed = 0;
-
-            localStorage.removeItem(
-                "aiDashboardCompleted"
-            );
-
-            updateProgress();
-
-            document.getElementById("status").innerText =
-                "Progress reset successfully. Start again!";
-
-        }
-
-        // Initialize dashboard
-
-        updateProgress();
-
-    </script>
+    <script type="module" src="js/app.js"></script>
 
 </body>
 </html>
